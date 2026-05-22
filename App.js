@@ -3,7 +3,7 @@ import { Text } from "react-native";
 import { NavigationContainer } from "@react-navigation/native";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
-import { MaterialIcons } from "@expo/v  ector-icons";
+import { MaterialIcons } from "@expo/vector-icons";
 
 import { AuthProvider, AuthContext } from "./context/AuthContext";
 import LoginScreen from "./pages/LoginScreen";

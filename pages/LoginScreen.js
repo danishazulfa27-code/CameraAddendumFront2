@@ -1,5 +1,5 @@
 import React, { useState, useContext } from "react";
-import { View, TextInput, Button, Alert } from "react-native";
+import { View, TextInput, Text, TouchableOpacity, Alert, StyleSheet } from "react-native";
 import axios from "axios";
 import { AuthContext } from "../context/AuthContext";
 
@@ -50,21 +50,70 @@ export default function LoginScreen() {
   };
 
   return (
-    <View style={{ padding: 20 }}>
-      <TextInput
-        placeholder="NIM"
-        value={nim}
-        onChangeText={setNim}
-        style={{ borderWidth: 1, marginBottom: 10, padding: 8 }}
-      />
-      <TextInput
-        placeholder="Password"
-        value={password}
-        secureTextEntry
-        onChangeText={setPassword}
-        style={{ borderWidth: 1, marginBottom: 10, padding: 8 }}
-      />
-      <Button title="Login" onPress={handleLogin} />
+    <View style={styles.container}>
+      <Text style={styles.title}>Presensi App</Text>
+      
+      <View style={styles.card}>
+        <TextInput
+          placeholder="Masukkan NIM"
+          value={nim}
+          onChangeText={setNim}
+          style={styles.input}
+        />
+        <TextInput
+          placeholder="Masukkan Password"
+          value={password}
+          secureTextEntry
+          onChangeText={setPassword}
+          style={styles.input}
+        />
+        
+        <TouchableOpacity style={styles.button} onPress={handleLogin}>
+          <Text style={styles.buttonText}>Login</Text>
+        </TouchableOpacity>
+      </View>
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+    backgroundColor: "#f4f6f9", 
+  },
+  title: {
+    fontSize: 24,
+    fontWeight: "bold",
+    marginBottom: 20,
+    color: "#333",
+  },
+  card: {
+    width: "80%",
+    backgroundColor: "white",
+    padding: 20,
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: "#ccc", 
+  },
+  input: {
+    borderWidth: 1,
+    borderColor: "#bbb",
+    borderRadius: 5,
+    padding: 10,
+    marginBottom: 15,
+    backgroundColor: "#fff",
+  },
+  button: {
+    backgroundColor: "#0056b3", 
+    padding: 12,
+    borderRadius: 5,
+    alignItems: "center",
+  },
+  buttonText: {
+    color: "white",
+    fontWeight: "bold",
+    fontSize: 16,
+  },
+});
